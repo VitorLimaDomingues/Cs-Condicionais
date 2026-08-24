@@ -1,6 +1,7 @@
 ﻿// 1. Peça a nota de um aluno e classifique: Aprovado (>=7), Recuperação (>=5) ou Reprovado.
 
 using System.Net.Http.Headers;
+using System.Numerics;
 
 Console.WriteLine("Digite a primeira nota: "); // Pede ao usuário que insira a primeira nota
 string nota1 = Console.ReadLine(); // Consome o dado inserido pelo usuário
@@ -105,13 +106,53 @@ switch(d) // Condição switch
 
 // 3. Use uma switch expression para converter um código HTTP em uma mensagem. [professor: informe os códigos e as mensagens que devem ser usados.]
 
-int http = 200;
-string mensagem = http switch
+int http = 200; // Declara a variável http com o valor 200
+// Estrutura de condição switch expression
+string mensagem = http switch // começa estrutura de condição switch expression
 {
-    200 => "OK",
-    404 => "Não encontrado",
-    500 => "Erro interno",
-    _ => "Código desconhecido"
+    200 => "OK", // se o valor for 200, retorna a mensagem OK
+    404 => "Não encontrado", // se o valor for 404, retorna NÃO ENCONTRADO
+    500 => "Erro interno", // se o valor for 500, retorna erro interno
+    _ => "Código desconhecido" // Se não atender nenhuma das condições acima, retorna código desconhecido (se não)
 };
 
-Console.WriteLine(mensagem);
+Console.WriteLine(mensagem); // Imprime na tela a mensagem
+
+// 4. Solicite três números e exiba o maior valor usando operador ternário.
+
+Console.WriteLine("Digite o primeiro número:"); // Imprime na tela para informar o usuário para digitar o primeiro número
+string numero1 = Console.ReadLine(); // Consome o dado digitado pelo usuário
+Console.WriteLine("Digite o segundo número:"); // Imprime na tela para informar o usuário para digitar o segundo número
+string numero2 = Console.ReadLine(); // Consome o dado digitado pelo usuário
+Console.WriteLine("Digite o terceiro número:"); // Imprime na tela para informar o usuário para digitar o terceiro número
+string numero3 = Console.ReadLine(); // Consome o dado digitado pelo usuário
+
+// Estrutura de condição para converter as strings
+if (int.TryParse(numero1, out int nu1)) // Converte a variável numero1(string) para nu1(int)
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+} else
+{
+    Console.WriteLine(""); // Imprime na tela o erro e demonstra como resolve-lo
+}
+
+if (int.TryParse(numero2, out int nu2)) // Converte a variável numero2(string) para nu2(int)
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+}
+else
+{
+    Console.WriteLine(""); // Imprime na tela o erro e demonstra como resolve-lo
+}
+
+if (int.TryParse(numero3, out int nu3)) // Converte a variável numero3(string) para nu3(int)
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+}
+else
+{
+    Console.WriteLine(""); // Imprime na tela o erro e demonstra como resolve-lo
+}
+
+string operadorTernario1 = nu1 >= nu2 ? "Maior" : "Menor";
+Console.WriteLine($"O {nu1} é {operadorTernario1} que {nu2}");
