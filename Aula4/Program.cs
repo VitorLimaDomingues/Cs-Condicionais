@@ -56,3 +56,49 @@ else // Se as duas condições não forem verdadeiras (se não)
 {
     Console.WriteLine($"O aluno está reprovado! Sua média final foi: {media}"); // Imprime na tela que o aluno está reprovado e sua média final
 }
+
+// 2. Solicite um número de 1 a 7 e exiba o dia da semana correspondente usando switch
+
+Console.WriteLine("Digite um número e 1 a 7"); // Imprime na tela para que o usuário digite um número de 1 a 7
+
+string dia = Console.ReadLine(); // Consome o dado inserido pelo usuário
+
+// Começa estrutura de condição para converter string(dia) para int(dia);
+
+if (int.TryParse(dia, out int d)) // Condição para conversão 
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+}
+else // Se a condição não for verdadeira (se não)
+{
+    Console.WriteLine("Não convertido! Tente um número."); // Imprime na tela o erro e demonstra como resolve-lo
+}
+
+// Estrutura de condição (SWITCH)
+switch(d) // Condição switch
+{
+    case 1: // Caso for igual a 1
+        Console.WriteLine("Segunda-Feira"); // Imprime na tela que 1 = segunda-feira
+        break; // Quebra o código
+    case 2: // Caso for igual a 2 
+        Console.WriteLine("Terça-Feira"); // Imprime na tela que 2 = terça-feira
+        break; // Quebra o código
+    case 3: // Caso for igual a 3 
+        Console.WriteLine("Quarta-Feira"); // Imprime na tela que 3 = quarta-feira
+        break; // Quebra o código
+    case 4: // Caso for igual a 4 
+        Console.WriteLine("Quinta-Feira"); // Imprime na tela que 4 = quinta-feira
+        break; // Quebra o código
+    case 5: // Caso for igual a 5 
+        Console.WriteLine("Sexta-Feira"); // Imprime na tela que 5 = sexta-feira
+        break; // Quebra o código
+    case 6: // Caso for igual a 6 
+        Console.WriteLine("Sabádo"); // Imprime na tela que 6 = sabádo
+        break; // Quebra o código
+    case 7: // Caso for igual a 7 
+        Console.WriteLine("Domingo"); // Imprime na tela que 7 = domingo
+        break; // Quebra o código
+    default: // Se não atender nenhum case
+        Console.WriteLine("Número inválido. Digie um número de 1 a 7"); // Imprime na tela que o número é inválido e mostra ao usuário como resolver
+        break; // Quebra o código
+}
