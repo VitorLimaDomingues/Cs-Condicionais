@@ -99,6 +99,19 @@ switch(d) // Condição switch
         Console.WriteLine("Domingo"); // Imprime na tela que 7 = domingo
         break; // Quebra o código
     default: // Se não atender nenhum case
-        Console.WriteLine("Número inválido. Digie um número de 1 a 7"); // Imprime na tela que o número é inválido e mostra ao usuário como resolver
+        Console.WriteLine("Número inválido. Digite um número de 1 a 7"); // Imprime na tela que o número é inválido e mostra ao usuário como resolver
         break; // Quebra o código
 }
+
+// 3. Use uma switch expression para converter um código HTTP em uma mensagem. [professor: informe os códigos e as mensagens que devem ser usados.]
+
+int http = 200;
+string mensagem = http switch
+{
+    200 => "OK",
+    404 => "Não encontrado",
+    500 => "Erro interno",
+    _ => "Código desconhecido"
+};
+
+Console.WriteLine(mensagem);
