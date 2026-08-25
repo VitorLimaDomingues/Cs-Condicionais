@@ -154,5 +154,19 @@ else
     Console.WriteLine(""); // Imprime na tela o erro e demonstra como resolve-lo
 }
 
-string operadorTernario1 = nu1 >= nu2 ? "Maior" : "Menor";
-Console.WriteLine($"O {nu1} é {operadorTernario1} que {nu2}");
+if (nu1 > nu2 && nu1 > nu3) // Condição para verificar se nu1 é maior que nu2 e nu3
+{
+    Console.WriteLine($"O maior número é: {nu1}"); // Imprime na tela que o maior número é nu1
+}
+else if (nu2 > nu1 && nu2 > nu3) // Condição para verificar se nu2 é maior que nu1 e nu3
+{
+    Console.WriteLine($"O maior número é: {nu2}"); // Imprime na tela que o maior número é nu2
+}
+else if (nu3 > nu1 && nu3 > nu2) // Condição para verificar se nu3 é maior que nu1 e nu2
+{
+    Console.WriteLine($"O maior número é: {nu3}"); // Imprime na tela que o maior número é nu3
+}
+else // Se não atender nenhuma das condições acima
+{
+    Console.WriteLine("Os números são iguais."); // Imprime na tela que os números são iguais
+}
