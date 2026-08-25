@@ -154,22 +154,12 @@ else
     Console.WriteLine(""); // Imprime na tela o erro e demonstra como resolve-lo
 }
 
-if (nu1 > nu2 && nu1 > nu3) // Condição para verificar se nu1 é maior que nu2 e nu3
-{
-    Console.WriteLine($"O maior número é: {nu1}"); // Imprime na tela que o maior número é nu1
-}
-else if (nu2 > nu1 && nu2 > nu3) // Condição para verificar se nu2 é maior que nu1 e nu3
-{
-    Console.WriteLine($"O maior número é: {nu2}"); // Imprime na tela que o maior número é nu2
-}
-else if (nu3 > nu1 && nu3 > nu2) // Condição para verificar se nu3 é maior que nu1 e nu2
-{
-    Console.WriteLine($"O maior número é: {nu3}"); // Imprime na tela que o maior número é nu3
-}
-else // Se não atender nenhuma das condições acima
-{
-    Console.WriteLine("Os números são iguais."); // Imprime na tela que os números são iguais
-}
+Console.WriteLine( // Estrutura de condição para verificar qual número é maior usando operador ternário
+    nu1 > nu2 && nu1 > nu3 ? $"O maior número é: {nu1}" : // Se nu1 for maior que nu2 e nu3, imprime na tela que o maior número é nu1
+    nu2 > nu1 && nu2 > nu3 ? $"O maior número é: {nu2}" : // Se nu2 for maior que nu1 e nu3, imprime na tela que o maior número é nu2
+    nu3 > nu1 && nu3 > nu2 ? $"O maior número é: {nu3}" : // Se nu3 for maior que nu1 e nu2, imprime na tela que o maior número é nu3
+    "Há números iguais." // Se não atender nenhuma das condições acima, imprime na tela que há números iguais
+);
 
 // 5.
 
