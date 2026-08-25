@@ -170,3 +170,50 @@ else // Se não atender nenhuma das condições acima
 {
     Console.WriteLine("Os números são iguais."); // Imprime na tela que os números são iguais
 }
+
+// 5.
+
+Console.WriteLine("Digite sua altura:"); // Imprime na tela para informar o usuário para digitar sua altura
+string altura = Console.ReadLine(); // Consome o dado digitado pelo usuário
+Console.WriteLine("Digite seu peso:"); // Imprime na tela para informar o usuário para digitar seu peso
+string peso = Console.ReadLine(); // Consome o dado digitado pelo usuário
+
+
+// Estrutura de condição para converter as strings altura e peso
+
+if (double.TryParse(altura, out double a))// Condição para converter altura(string) para h(double) e peso(string) para p(double)
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+}
+else // Se não atender a condição acima
+{
+    Console.WriteLine("Não convertido! Tente um número."); // Imprime na tela o erro e demonstra como resolve-lo
+}
+if (double.TryParse(peso, out double p)) // Condição para converter peso(string) para p(double)
+{
+    Console.WriteLine("Convertido!"); // Imprime na tela que o número foi convertido com sucesso
+}
+else // Se não atender a condição acima
+{
+    Console.WriteLine("Não convertido! Tente um número."); // Imprime na tela o erro e demonstra como resolve-lo
+}
+
+
+double imc = p / (a * a); // Declara variável imc como double e faz a operação para consumir o IMC
+
+if (imc < 18.5) // Condição para verificar se o IMC é menor que 18.5
+{
+    Console.WriteLine($"Seu IMC é: {imc}. Você está abaixo do peso."); // Imprime na tela que o IMC é menor que 18.5 e que a pessoa está abaixo do peso
+}
+else if (imc >= 18.5 && imc < 25) // Condição para verificar se o IMC é maior ou igual a 18.5 e menor que 25
+{
+    Console.WriteLine($"Seu IMC é: {imc}. Você está com o peso normal."); // Imprime na tela que o IMC está entre 18.5 e 24.9
+}
+else if (imc >= 25 && imc < 30) // Condição para verificar se o IMC é maior ou igual a 25 e menor que 30
+{
+    Console.WriteLine($"Seu IMC é: {imc}. Você está acima do peso."); // Imprime na tela que o IMC está entre 25 e 29.9
+}
+else if (imc >= 30) // Condição para verificar se o IMC é maior ou igual a 30
+{
+    Console.WriteLine($"Seu IMC é: {imc}. Você está com obesidade."); // Imprime na tela que o IMC é maior ou igual a 30
+}
